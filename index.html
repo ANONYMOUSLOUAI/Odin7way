@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JINOXX PANEL - الاحترافية في عالم التقنية</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0a0000 0%, #1a0000 50%, #2a0000 100%);
+            color: #fff;
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* الأنميشن والخلفيات */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bg-particles::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255,0,0,0.1) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* الشريط العلوي */
+        .top-bar {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ff0000;
+            padding: 15px 50px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 0 30px rgba(255,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ff0000, #ff4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255,0,0,0.5);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ff0000;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff0000;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            position: relative;
+            z-index: 2;
+            margin-top: 100px;
+            padding: 40px 20px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* قسم البطل (Hero Section) */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 40px;
+            background: linear-gradient(145deg, rgba(255,0,0,0.1) 0%, transparent 100%);
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,0,0,0.2) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            position: relative;
+            text-shadow: 0 0 30px rgba(255,0,0,0.5);
+        }
+
+        .hero h1 span {
+            color: #ff0000;
+            display: block;
+            font-size: 80px;
+            letter-spacing: 5px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #ccc;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* شبكة البطاقات */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 40px 20px;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,0,0,0.3);
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff0000, #ff6666);
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,0,0,0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #ff0000;
+            box-shadow: 0 20px 40px rgba(255,0,0,0.3);
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 60px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .card h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ff0000;
+            margin-bottom: 15px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card p {
+            color: #ccc;
+            text-align: center;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* قسم الديسكورد */
+        .discord-section {
+            text-align: center;
+            padding: 80px 20px;
+            margin: 60px 0;
+            background: linear-gradient(145deg, rgba(255,0,0,0.15) 0%, transparent 100%);
+            border-radius: 50px;
+        }
+
+        .discord-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+            background: #ff0000;
+            color: #000;
+            padding: 20px 60px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            box-shadow: 0 0 30px rgba(255,0,0,0.5);
+            border: 2px solid #ff0000;
+            margin: 20px auto;
+        }
+
+        .discord-button:hover {
+            background: transparent;
+            color: #ff0000;
+            transform: scale(1.1);
+            box-shadow: 0 0 50px rgba(255,0,0,0.8);
+        }
+
+        .discord-button svg {
+            width: 40px;
+            height: 40px;
+            fill: currentColor;
+        }
+
+        .discord-text {
+            color: #ccc;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+
+        /* التذييل */
+        footer {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 2px solid #ff0000;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            margin-top: 60px;
+        }
+
+        footer p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #ff0000;
+            text-decoration: none;
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .top-bar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero h1 span {
+                font-size: 50px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .discord-button {
+                padding: 15px 30px;
+                font-size: 18px;
+            }
+        }
+
+        /* تأثيرات إضافية */
+        .glow-text {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px red, 0 0 20px red; }
+            to { text-shadow: 0 0 20px red, 0 0 40px red; }
+        }
+
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            background: red;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.2s;
+        }
+    </style>
+</head>
+<body>
+    <!-- خلفية متحركة -->
+    <div class="bg-particles"></div>
+
+    <!-- شريط التنقل العلوي -->
+    <nav class="top-bar">
+        <div class="logo">JINOXX PANEL</div>
+        <div class="nav-links">
+            <a href="#">الرئيسية</a>
+            <a href="#">المنتجات</a>
+            <a href="#">الخدمات</a>
+            <a href="#">المميزات</a>
+            <a href="#">اتصل بنا</a>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <!-- قسم البطل -->
+        <section class="hero">
+            <h1>
+                مرحباً بك في
+                <span class="glow-text">JINOXX PANEL</span>
+            </h1>
+            <p>منصة متكاملة لأحدث الأدوات والتقنيات - اختر ما يناسبك من مجموعتنا المميزة</p>
+        </section>
+
+        <!-- شبكة البطاقات -->
+        <div class="cards-grid">
+            <!-- البطاقة الأولى: FF BETA X -->
+            <div class="card" onclick="window.open('https://discord.com/channels/1358962877884530862/1416577684833570877', '_blank')">
+                <div class="card-icon">⚡</div>
+                <h2>FF BETA X</h2>
+                <p>أحدث إصدارات فري فاير التجريبية - كن أول من يجرب المميزات الجديدة والمحتوى الحصري</p>
+                <p style="color: #ff0000; margin-top: 20px; font-size: 14px;">اضغط للدخول إلى الرابط</p>
+            </div>
+
+            <!-- البطاقة الثانية: EMULATOR MSI -->
+            <div class="card" onclick="window.open('https://discord.com/channels/1358962877884530862/1441418547137089546', '_blank')">
+                <div class="card-icon">🖥️</div>
+                <h2>EMULATOR MSI</h2>
+                <p>أقوى محاكي للألعاب بأداء عالي واستقرار تام - جرب الألعاب الثقيلة بسلاسة</p>
+                <p style="color: #ff0000; margin-top: 20px; font-size: 14px;">اضغط للدخول إلى الرابط</p>
+            </div>
+
+            <!-- البطاقة الثالثة: PANEL OXEDY -->
+            <div class="card" onclick="window.open('https://www.mediafire.com/file/ih9o3ci7j2aiy7s/SILENT.rar/file', '_blank')">
+                <div class="card-icon">📦</div>
+                <h2>PANEL OXEDY</h2>
+                <p>بانل متكامل بأدوات احترافية - قم بتنزيل أحدث الإصدارات والملفات الحصرية</p>
+                <p style="color: #ff0000; margin-top: 20px; font-size: 14px;">اضغط للتحميل المباشر</p>
+            </div>
+        </div>
+
+        <!-- قسم الديسكورد -->
+        <section class="discord-section">
+            <h2 style="font-size: 40px; margin-bottom: 30px; color: #ff0000;">انضم إلى مجتمعنا</h2>
+            <p style="font-size: 18px; color: #ccc; margin-bottom: 30px;">تواصل مع الأعضاء وكن جزءاً من عائلتنا على ديسكورد</p>
+            
+            <a href="https://discord.gg/wKXwVGjm" target="_blank" class="discord-button">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515c-.209.392-.458.92-.626 1.342a18.251 18.251 0 0 0-5.407 0 12.462 12.462 0 0 0-.637-1.342 19.752 19.752 0 0 0-4.885 1.515c-2.56 3.843-3.26 7.594-2.91 11.257 2.078 1.534 4.093 2.466 6.076 3.081.49-.667.926-1.376 1.303-2.124a12.83 12.83 0 0 1-2.015-.967c.169-.123.334-.253.494-.384 3.882 1.788 8.102 1.788 11.936 0 .161.131.326.261.495.384-.64.376-1.313.704-2.015.967.377.748.813 1.457 1.303 2.124 1.983-.615 3.998-1.547 6.076-3.081.41-4.235-.64-7.95-2.91-11.257zm-12.157 9.04c-1.185 0-2.158-1.078-2.158-2.4 0-1.32.953-2.4 2.158-2.4 1.196 0 2.178 1.08 2.158 2.4 0 1.322-.962 2.4-2.158 2.4zm7.68 0c-1.185 0-2.158-1.078-2.158-2.4 0-1.32.953-2.4 2.158-2.4 1.196 0 2.178 1.08 2.158 2.4 0 1.322-.962 2.4-2.158 2.4z"/>
+                </svg>
+                <span>JOIN DISCORD</span>
+            </a>
+            
+            <div class="discord-text">
+                <p>رابط الدعوة: discord.gg/wKXwVGjm</p>
+                <p style="font-size: 14px; margin-top: 10px;">أكثر من 10,000 عضو نشط - دعم فني 24/7</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- التذييل -->
+    <footer>
+        <p>© 2024 JINOXX PANEL - جميع الحقوق محفوظة</p>
+        <p style="margin-top: 10px;">تصميم احترافي بألوان <span style="color: #ff0000;">الأحمر</span> و<span style="color: #000; text-shadow: 0 0 5px red;">الأسود</span></p>
+        <p style="margin-top: 20px; font-size: 12px;">تم التطوير بواسطة JINOXX TEAM</p>
+    </footer>
+
+    <!-- تأثير المؤشر المخصص -->
+    <div class="custom-cursor" id="customCursor"></div>
+
+    <script>
+        // تأثير المؤشر المخصص
+        const cursor = document.getElementById('customCursor');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+        });
+
+        document.addEventListener('mouseenter', () => {
+            cursor.style.display = 'block';
+        });
+
+        document.addEventListener('mouseleave', () => {
+            cursor.style.display = 'none';
+        });
+
+        // تأثيرات إضافية للبطاقات
+        const cards = document.querySelectorAll('.card');
+        
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-15px) scale(1.02)';
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // رسالة ترحيبية في الكونسول
+        console.log('%cJINOXX PANEL - موقع احترافي بالأحمر والأسود', 'color: red; font-size: 16px; font-weight: bold;');
+        console.log('%cتم تحميل الموقع بنجاح!', 'color: green; font-size: 14px;');
+    </script>
+</body>
+</html>
